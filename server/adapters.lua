@@ -36,7 +36,7 @@ local function buildLabelLangs(app)
 end
 
 function PhoneLinkServerAdapters.Add(adapter, app)
-    local uiUrl = PhoneLink.BuildEmbeddedUrl(app.ui, adapter.host)
+    local uiUrl = PhoneLink.BuildEmbedBridgeUrl(app.ui, adapter.host, 'ls_phone_bridge')
 
     if adapter.configKey == 'gksphone' then
         return safeCall('gksphone AddCustomApp', function()

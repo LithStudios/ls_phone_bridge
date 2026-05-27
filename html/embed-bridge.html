@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phone Link · embed bridge</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            background: transparent;
+            overflow: hidden;
+        }
+
+        iframe#app {
+            display: block;
+            width: 100%;
+            height: calc(100% - 3.125rem);
+            margin: 1.875rem 0 1.25rem;
+            border: 0;
+            background: transparent;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <iframe id="app" allow="camera *; microphone *"></iframe>
+    <script>
+        (function () {
+            const params = new URLSearchParams(window.location.search)
+            const target = params.get('target')
+
+            if (!target) {
+                document.body.textContent = 'Missing target URL'
+                return
+            }
+
+            document.getElementById('app').src = target
+
+            // 17mov phone calls this on the iframe contentWindow when the player
+            // uses the home/back gesture. Lith apps are generic NUI, so we expose
+            // a minimal bridge that reports a single root route.
+            window.__dispatchAction = function (action) {
+                if (action === 'GetCurrentRoute') {
+                    return '/'
+                }
+
+                if (action === 'Navigate') {
+                    return
+                }
+
+                throw new Error('Unknown action: ' + String(action))
+            }
+
+            window.__externalAppReady = true
+        })()
+    </script>
+</body>
+</html>

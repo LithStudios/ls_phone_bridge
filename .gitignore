@@ -1,0 +1,12 @@
+# Internal Lith docs (not for distribution)
+docs/
+CONTEXT.md
+
+# Frontend build deps
+html/node_modules/
+
+# Logs / editor
+*.log
+.DS_Store
+.idea
+.vscode

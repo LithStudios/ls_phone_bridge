@@ -11,6 +11,7 @@ ui_page 'html/dist/index.html'
 files {
     'html/dist/index.html',
     'html/dist/assets/*',
+    'html/embed-bridge.html',
 }
 
 shared_scripts {

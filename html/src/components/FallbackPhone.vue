@@ -122,7 +122,7 @@ onBeforeUnmount(() => {
 
           <div v-else class="phoneContent phoneContentApp">
             <iframe
-              class="appFrame ml-2 mr-2 mt-5 mb-5"
+              class="appFrame"
               :src="activeApp.ui"
               :title="activeApp.name"
               referrerpolicy="no-referrer"
@@ -370,9 +370,8 @@ onBeforeUnmount(() => {
 }
 
 .appFrame {
-  width: calc(100% - 1rem);
-  height: calc(100% - 2.5rem);
-  margin: 1.25rem 0.5rem;
+  width: 100%;
+  height: 100%;
   border: 0;
   background: transparent;
 }

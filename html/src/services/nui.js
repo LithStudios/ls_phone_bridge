@@ -1,5 +1,5 @@
 const resourceName =
-  typeof GetParentResourceName === 'function' ? GetParentResourceName() : 'ls_phone_link'
+  typeof GetParentResourceName === 'function' ? GetParentResourceName() : 'ls_phone_bridge'
 
 export async function nuiCall(eventName, data = {}) {
   const response = await fetch(`https://${resourceName}/${eventName}`, {

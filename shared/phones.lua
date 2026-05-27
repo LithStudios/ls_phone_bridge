@@ -2,7 +2,7 @@ PhoneLink = PhoneLink or {}
 
 PhoneLink.AUTOMATIC = 'automatic'
 PhoneLink.REGISTER_DELAY = 1000
-PhoneLink.FALLBACK_HOST = 'ls_phone_link'
+PhoneLink.FALLBACK_HOST = 'ls_phone_bridge'
 
 PhoneLink.Phones = {
     yseries = {

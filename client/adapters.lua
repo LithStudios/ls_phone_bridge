@@ -10,7 +10,8 @@ local function safeCall(label, fn)
 end
 
 function PhoneLinkClientAdapters.Add(adapter, app)
-    local uiUrl = PhoneLink.BuildEmbeddedUrl(app.ui, adapter.host)
+    local bridgeResource = GetCurrentResourceName()
+    local uiUrl = PhoneLink.BuildEmbedBridgeUrl(app.ui, adapter.host, bridgeResource)
     local metadata = app.metadata or {}
 
     if adapter.configKey == 'yseries' then
@@ -105,8 +106,11 @@ function PhoneLinkClientAdapters.Add(adapter, app)
                 ui = uiUrl,
                 icon = app.icon,
                 iconBackground = PhoneLink.Metadata(app, 'iconBackground', '#4448A3'),
-                rating = PhoneLink.Metadata(app, 'rating', 4.6),
+                default = PhoneLink.Metadata(app, 'default', false),
+                preInstalled = PhoneLink.Metadata(app, 'preInstalled', false),
                 resourceName = app.owner,
+                rating = PhoneLink.Metadata(app, 'rating', 4.6),
+                job = PhoneLink.Metadata(app, 'job', nil),
             })
         end)
     end
@@ -114,7 +118,7 @@ function PhoneLinkClientAdapters.Add(adapter, app)
     return false
 end
 
-function PhoneLinkClientAdapters.Remove(adapter, appKey)
+function PhoneLinkClientAdapters.Remove(adapter, appKey, owner)
     if adapter.configKey == 'yseries' then
         return safeCall('yseries RemoveCustomApp', function()
             exports.yseries:RemoveCustomApp(appKey)
@@ -147,7 +151,10 @@ function PhoneLinkClientAdapters.Remove(adapter, appKey)
 
     if adapter.configKey == 'mov_phone' then
         return safeCall('17mov_Phone RemoveApplication', function()
-            exports['17mov_Phone']:RemoveApplication(appKey)
+            exports['17mov_Phone']:RemoveApplication({
+                name = appKey,
+                resourceName = owner or '',
+            })
         end)
     end
 
@@ -155,8 +162,8 @@ function PhoneLinkClientAdapters.Remove(adapter, appKey)
 end
 
 function PhoneLinkClientAdapters.RemoveAll(adapter, appsByKey)
-    for key in pairs(appsByKey) do
-        PhoneLinkClientAdapters.Remove(adapter, key)
+    for key, app in pairs(appsByKey) do
+        PhoneLinkClientAdapters.Remove(adapter, key, app.owner)
     end
 end
 

@@ -5,11 +5,11 @@ local function isNonEmptyString(value)
 end
 
 function PhoneLink.LogError(message)
-    print(('[^1ls_phone_link^7] %s'):format(message))
+    print(('[^1ls_phone_bridge^7] %s'):format(message))
 end
 
 function PhoneLink.LogWarn(message)
-    print(('[^3ls_phone_link^7] %s'):format(message))
+    print(('[^3ls_phone_bridge^7] %s'):format(message))
 end
 
 function PhoneLink.ValidateApp(data)
@@ -37,6 +37,26 @@ end
 function PhoneLink.AppendQueryParam(url, key, value)
     local separator = string.find(url, '?', 1, true) and '&' or '?'
     return ('%s%s%s=%s'):format(url, separator, key, value)
+end
+
+function PhoneLink.UrlEncode(value)
+    if not isNonEmptyString(value) then
+        return ''
+    end
+
+    return value:gsub('([^%w%-%.%_%~])', function(char)
+        return ('%%%02X'):format(string.byte(char))
+    end)
+end
+
+function PhoneLink.BuildEmbedBridgeUrl(baseUi, hostParam, bridgeResource)
+    local target = PhoneLink.BuildEmbeddedUrl(baseUi, hostParam)
+    local bridgeBase = ('https://cfx-nui-%s/html/embed-bridge.html'):format(bridgeResource or 'ls_phone_bridge')
+    return PhoneLink.AppendQueryParam(bridgeBase, 'target', PhoneLink.UrlEncode(target))
+end
+
+function PhoneLink.Build17MovBridgeUrl(baseUi, hostParam, bridgeResource)
+    return PhoneLink.BuildEmbedBridgeUrl(baseUi, hostParam, bridgeResource)
 end
 
 function PhoneLink.BuildEmbeddedUrl(baseUi, hostParam)
@@ -150,14 +170,14 @@ function PhoneLink.BuildAppPayload(app)
     }
 end
 
-function PhoneLink.BuildFallbackAppsList(appsByKey)
+function PhoneLink.BuildFallbackAppsList(appsByKey, bridgeResource)
     local apps = {}
     for _, app in pairs(appsByKey) do
         apps[#apps + 1] = {
             key = app.key,
             name = app.name,
             icon = app.icon,
-            ui = PhoneLink.BuildEmbeddedUrl(app.ui, PhoneLink.FALLBACK_HOST),
+            ui = PhoneLink.BuildEmbedBridgeUrl(app.ui, PhoneLink.FALLBACK_HOST, bridgeResource),
         }
     end
     table.sort(apps, function(a, b)

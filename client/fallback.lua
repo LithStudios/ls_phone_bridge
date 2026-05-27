@@ -7,10 +7,14 @@ local function setFocus(state)
     SetNuiFocusKeepInput(false)
 end
 
+local function buildFallbackApps(appsByKey)
+    return PhoneLink.BuildFallbackAppsList(appsByKey, GetCurrentResourceName())
+end
+
 function PhoneLinkFallback.Refresh(appsByKey)
     SendNUIMessage({
         action = 'setApps',
-        apps = PhoneLink.BuildFallbackAppsList(appsByKey),
+        apps = buildFallbackApps(appsByKey),
     })
 end
 
@@ -19,7 +23,7 @@ function PhoneLinkFallback.Open(appsByKey)
     setFocus(true)
     SendNUIMessage({
         action = 'open',
-        apps = PhoneLink.BuildFallbackAppsList(appsByKey),
+        apps = buildFallbackApps(appsByKey),
     })
 end
 

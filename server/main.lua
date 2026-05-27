@@ -29,9 +29,9 @@ end
 
 local function refreshClientTargets(source)
     if source then
-        TriggerClientEvent('ls_phone_link:client:refreshApps', source)
+        TriggerClientEvent('ls_phone_bridge:client:refreshApps', source)
     else
-        TriggerClientEvent('ls_phone_link:client:refreshApps', -1)
+        TriggerClientEvent('ls_phone_bridge:client:refreshApps', -1)
     end
 end
 
@@ -49,7 +49,7 @@ local function refreshServerAdapters()
     end
 end
 
-RegisterNetEvent('ls_phone_link:server:registerApp', function(payload)
+RegisterNetEvent('ls_phone_bridge:server:registerApp', function(payload)
     local src = source
     if type(payload) ~= 'table' then
         return
@@ -73,7 +73,7 @@ RegisterNetEvent('ls_phone_link:server:registerApp', function(payload)
     end
 end)
 
-RegisterNetEvent('ls_phone_link:server:removeApp', function(appKey)
+RegisterNetEvent('ls_phone_bridge:server:removeApp', function(appKey)
     if type(appKey) ~= 'string' or appKey == '' then
         return
     end

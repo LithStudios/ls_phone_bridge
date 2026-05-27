@@ -1,11 +1,11 @@
 local Apps = {}
 
 local function syncRegister(app)
-    TriggerServerEvent('ls_phone_link:server:registerApp', PhoneLink.BuildAppPayload(app))
+    TriggerServerEvent('ls_phone_bridge:server:registerApp', PhoneLink.BuildAppPayload(app))
 end
 
 local function syncRemove(appKey)
-    TriggerServerEvent('ls_phone_link:server:removeApp', appKey)
+    TriggerServerEvent('ls_phone_bridge:server:removeApp', appKey)
 end
 
 local function refreshFallback()
@@ -20,10 +20,10 @@ local function pushAppToClientAdapters(app)
     end
 end
 
-local function removeAppFromClientAdapters(appKey)
+local function removeAppFromClientAdapters(appKey, owner)
     for _, adapter in pairs(PhoneLink.Phones) do
         if not adapter.server and PhoneLink.IsPhoneResourceRunning(adapter) and PhoneLink.IsAdapterTargeted(adapter) then
-            PhoneLinkClientAdapters.Remove(adapter, appKey)
+            PhoneLinkClientAdapters.Remove(adapter, appKey, owner)
         end
     end
 end
@@ -44,7 +44,7 @@ local function removeAppInternal(appKey, requireOwner)
     end
 
     Apps[appKey] = nil
-    removeAppFromClientAdapters(appKey)
+    removeAppFromClientAdapters(appKey, app.owner)
     syncRemove(appKey)
     refreshFallback()
     return true
@@ -149,10 +149,10 @@ CreateThread(function()
     Wait(500)
     PhoneLink.WarnMisconfiguredPhones()
     refreshFallback()
-    TriggerEvent('ls_phone_link:ready')
+    TriggerEvent('ls_phone_bridge:ready')
 end)
 
-RegisterNetEvent('ls_phone_link:client:refreshApps', function()
+RegisterNetEvent('ls_phone_bridge:client:refreshApps', function()
     PhoneLink.WarnMisconfiguredPhones()
     refreshFallback()
 end)
