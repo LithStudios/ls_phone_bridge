@@ -1,10 +1,10 @@
-# Phone Link
+# Phone bridge
 
 **FiveM resource:** `ls_phone_bridge`
 
-Phone Link is shared Lith infrastructure that lets scripts register phone **Apps**. Server owners pick which supported phone the server uses (or leave it on automatic detection). Phone Link routes each App through the matching phone adapter, or through the built-in **Fallback phone** when no supported phone is running.
+Phone bridge is shared Lith infrastructure that lets scripts register phone **Apps**. Server owners pick which supported phone the server uses (or leave it on automatic detection). Phone bridge routes each App through the matching phone adapter, or through the built-in **Fallback phone** when no supported phone is running.
 
-Your script should register embedded NUI only — no per-script phone shells or `/openMyApp` commands. App owners depend on Phone Link and call `RegisterApp` on the client.
+Your script should register embedded NUI only — no per-script phone shells or `/openMyApp` commands. App owners depend on Phone bridge and call `RegisterApp` on the client.
 
 ___
 
@@ -24,13 +24,13 @@ Set `Config.phone.phone` in `config.lua` to `automatic` (default) or a specific 
 | `high_phone` | `high-phone` | Server |
 
 > **`automatic`** — register Apps on every supported phone resource that is currently started.  
-> **Specific key** — register only on that adapter. If that phone is not running, Phone Link uses the Fallback phone instead (and logs a warning if another supported phone is running).
+> **Specific key** — register only on that adapter. If that phone is not running, Phone bridge uses the Fallback phone instead (and logs a warning if another supported phone is running).
 
 ___
 
 ## Fallback phone (built-in)
 
-When no targeted supported phone is available, Phone Link exposes its own phone shell (Vue NUI): a home grid of registered Apps and iframe embedding per App.
+When no targeted supported phone is available, Phone bridge exposes its own phone shell (Vue NUI): a home grid of registered Apps and iframe embedding per App.
 
 Configure in `config.lua` under `Config.phone.fallback`:
 
@@ -62,7 +62,7 @@ Your script must:
 
 1. Add `dependency 'ls_phone_bridge'` in `fxmanifest.lua`.
 2. List NUI files in `files { }` — **no** `ui_page`, **no** player-facing open command.
-3. Call `exports['ls_phone_bridge']:RegisterApp({ ... })` on the **client** when your resource starts and again on `ls_phone_bridge:ready` (Phone Link restart).
+3. Call `exports['ls_phone_bridge']:RegisterApp({ ... })` on the **client** when your resource starts and again on `ls_phone_bridge:ready` (Phone bridge restart).
 
 ### `RegisterApp` fields
 
@@ -114,16 +114,16 @@ end)
 
 **Reference implementations:** `ls_example_ui`, `ls_cookie_clicker` (in the Lith resources folder).
 
-> Do not ship phone adapter code (`AddCustomApp` on lb-phone, etc.) in App owners — Phone Link owns routing and embedded URL params.
+> Do not ship phone adapter code (`AddCustomApp` on lb-phone, etc.) in App owners — Phone bridge owns routing and embedded URL params.
 
 ___
 
 # Premium assets
 
-Lith FiveM scripts that register Apps through Phone Link are available at [lith.store](https://lith.store/).
+Lith FiveM scripts that register Apps through Phone bridge are available at [lith.store](https://lith.store/).
 
 ___
 
 # Contributing
 
-If you maintain a phone resource and want a new **Phone adapter**, or need to fix mapping for an existing supported phone, pull requests are welcome. The goal is to keep Phone Link compatible with as many server phone setups as possible without App owners touching adapter code.
+If you maintain a phone resource and want a new **Phone adapter**, or need to fix mapping for an existing supported phone, pull requests are welcome. The goal is to keep Phone bridge compatible with as many server phone setups as possible without App owners touching adapter code.
