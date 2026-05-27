@@ -70,10 +70,11 @@ Your script must:
 |-------|:--------:|-------|
 | `key` | yes | Globally unique App key server-wide (e.g. `ls_mining_app`) |
 | `name` | yes | Display name in the phone app drawer |
-| `icon` | yes | HTTPS URL, typically `https://cfx-nui-<resource>/html/icon.svg` |
-| `ui` | yes | Base NUI URL only — Phone Link appends `phone_mode=1` and `phone_host` per adapter |
+| `icon` | yes | HTTPS URL, e.g `https://cfx-nui-<resource>/html/icons/icon.svg` |
+| `ui` | yes | Base NUI URL only, e.g `https://cfx-nui-<resource>/html/index.html` |
 | `metadata` | no | Optional table; common keys include `description`, `developer`, `category`, `defaultApp` |
 
+Phone bridge passes metadata keys directly to your preffered 3rd party phone provider.
 Returns `true` on success, `false` on validation failure (also logged to console). Duplicate `key` values are rejected.
 
 `exports['ls_phone_bridge']:RemoveApp(appKey)` removes an App before stop (optional; Apps are removed automatically when the owner resource stops).
