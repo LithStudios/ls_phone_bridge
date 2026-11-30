@@ -41,6 +41,12 @@ PhoneLink.Phones = {
         host = nil,
         server = false,
     },
+    roadphone = {
+        configKey = 'roadphone',
+        resource = 'roadphone',
+        host = 'roadphone',
+        server = false,
+    },
     gksphone = {
         configKey = 'gksphone',
         resource = 'gksphone',

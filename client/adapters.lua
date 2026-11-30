@@ -9,6 +9,11 @@ local function safeCall(label, fn)
     return true
 end
 
+-- RoadPhone app ids allow letters, digits, _ and - only.
+local function roadphoneAppId(appKey)
+    return (appKey:gsub('[^%w_%-]', '_'))
+end
+
 function PhoneLinkClientAdapters.Add(adapter, app)
     local bridgeResource = GetCurrentResourceName()
     local uiUrl = PhoneLink.BuildEmbedBridgeUrl(app.ui, adapter.host, bridgeResource)
@@ -115,6 +120,28 @@ function PhoneLinkClientAdapters.Add(adapter, app)
         end)
     end
 
+    if adapter.configKey == 'roadphone' then
+        return safeCall('roadphone AddCustomApp', function()
+            local ok, reason = exports['roadphone']:AddCustomApp({
+                id = roadphoneAppId(app.key),
+                name = app.name,
+                url = uiUrl,
+                icon = app.icon,
+                darkIcon = PhoneLink.Metadata(app, 'darkIcon', nil),
+                default = PhoneLink.Metadata(app, 'defaultApp', false),
+                category = PhoneLink.Metadata(app, 'isGame', false) and 'games' or 'apps',
+                darkmode = PhoneLink.Metadata(app, 'darkmode', true),
+                allowJobs = PhoneLink.Metadata(app, 'allowedJobs', {}),
+                disallowJobs = PhoneLink.Metadata(app, 'blockedJobs', {}),
+                description = PhoneLink.Metadata(app, 'description', ''),
+                developer = PhoneLink.Metadata(app, 'developer', 'Lith.store'),
+            })
+            if not ok then
+                error(reason or 'rejected', 0)
+            end
+        end)
+    end
+
     return false
 end
 
@@ -155,6 +182,12 @@ function PhoneLinkClientAdapters.Remove(adapter, appKey, owner)
                 name = appKey,
                 resourceName = owner or '',
             })
+        end)
+    end
+
+    if adapter.configKey == 'roadphone' then
+        return safeCall('roadphone RemoveCustomApp', function()
+            exports['roadphone']:RemoveCustomApp(roadphoneAppId(appKey))
         end)
     end
 

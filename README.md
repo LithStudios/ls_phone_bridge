@@ -20,8 +20,11 @@ Set `Config.phone.phone` in `config.lua` to `automatic` (default) or a specific 
 | `qs_smartphone_pro` | `qs-smartphone-pro` | Client |
 | `codem_phone` | `codem-phone` | Client |
 | `mov_phone` | `17mov_Phone` | Client |
+| `roadphone` | `roadphone` (RoadPhone Pro) | Client |
 | `gksphone` | `gksphone` | Server |
 | `high_phone` | `high-phone` | Server |
+
+> **`roadphone`** needs RoadPhone Pro with the `AddCustomApp` client export; Apps appear in its App Shop, or preinstalled with `metadata.defaultApp = true`.
 
 > **`automatic`** — register Apps on every supported phone resource that is currently started.  
 > **Specific key** — register only on that adapter. If that phone is not running, Phone bridge uses the Fallback phone instead (and logs a warning if another supported phone is running).

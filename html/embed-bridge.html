@@ -39,7 +39,66 @@
                 return
             }
 
-            document.getElementById('app').src = target
+            const frame = document.getElementById('app')
+
+            // RoadPhone keeps game input active while the phone is open and draws
+            // the app under its status bar, so the wrapper forwards text field
+            // focus and follows the safe area the phone reports.
+            function connectRoadPhone() {
+                let rp
+                try {
+                    rp = window.parent.roadphone
+                } catch (error) {
+                    return
+                }
+                if (!rp) {
+                    return
+                }
+
+                const display = rp.display && rp.display.attach(window)
+                if (display) {
+                    display.subscribe(function (state) {
+                        const area = state && state.safeArea
+                        if (!area) {
+                            return
+                        }
+                        frame.style.margin = area.top + 'px 0 ' + area.bottom + 'px'
+                        frame.style.height = 'calc(100% - ' + (area.top + area.bottom) + 'px)'
+                    })
+                }
+
+                const isField = function (node) {
+                    return !!node && (node.tagName === 'INPUT' || node.tagName === 'TEXTAREA' || node.isContentEditable)
+                }
+
+                frame.addEventListener('load', function () {
+                    let doc
+                    try {
+                        doc = frame.contentDocument
+                    } catch (error) {
+                        return
+                    }
+                    if (!doc) {
+                        return
+                    }
+                    doc.addEventListener('focusin', function (event) {
+                        if (isField(event.target)) rp.inputFocus(true)
+                    })
+                    doc.addEventListener('focusout', function (event) {
+                        if (isField(event.target)) rp.inputFocus(false)
+                    })
+                })
+
+                window.addEventListener('pagehide', function () {
+                    rp.inputFocus(false)
+                })
+            }
+
+            if (/[?&]phone_host=roadphone(&|$)/.test(target)) {
+                connectRoadPhone()
+            }
+
+            frame.src = target
 
             // 17mov phone calls this on the iframe contentWindow when the player
             // uses the home/back gesture. Lith apps are generic NUI, so we expose
